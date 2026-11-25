@@ -10,7 +10,7 @@ Inherited automatically by `lineage_songyuan.mk` once the blobs exist:
 
 ## APK patches
 
-`patches-client-name/` holds the patch applied to the current APK.
+No patch is applied to the current APK; it is extracted and used as-is.
 `patches-myron-reference/` keeps myron's originals for reference. The upstream
 `patches/` directory is retained for reference; its 0004 gallery patch targets a
 different R8 mapping and is not applied to this APK.
@@ -59,6 +59,6 @@ every shutter press.
 
 ## Current OS4 extraction path
 
-The extracted OS4 APK is installed from `product/priv-app/MiuiCamera/MiuiCamera.apk` and is currently a raw stock blob before fixups. `extract-files.py` applies only `patches-client-name/` (the Xiaomi client-name bridge). Upstream's `patches/0004-Support-third-party-galleries.patch` targets a different R8 mapping and is retained for reference but not applied to this OS4.0.7.0 APK. The historical patches targeting an earlier R8 mapping (`Td/c`, `Se/a`, `Ki/f`) are preserved under `patches-myron-reference/`.
+The extracted OS4 APK is installed from `product/priv-app/MiuiCamera/MiuiCamera.apk` and is currently a raw stock blob before fixups. `extract-files.py` applies no APK patch. Upstream's `patches/0004-Support-third-party-galleries.patch` targets a different R8 mapping and is retained for reference but not applied to this OS4.0.7.0 APK. The historical patches targeting an earlier R8 mapping (`Td/c`, `Se/a`, `Ki/f`) are preserved under `patches-myron-reference/`.
 
-The old `0001` global-device workaround is intentionally not re-applied: `ro.product.mod_device=songyuan` plus `SecurityCenterStub` already covers that permission-flow behavior. The APK-only camera bridge is separate: it fills `com.xiaomi.sessionparams.clientName` with `com.android.camera` on the session-parameter builders used by `n9/B0` and `pa/g0`. It deliberately does not invent a `MiStreamUsecase` value; the stock HAL metadata defines value `2` only for `VID_HDR`, so existing app-provided usecase values are left untouched.
+The old `0001` global-device workaround is intentionally not re-applied: `ro.product.mod_device=songyuan` plus `SecurityCenterStub` already covers that permission-flow behavior. A former APK-only client-name bridge was removed because it only rewrote Xiaomi Camera's own session parameters: the stock Xiaomi Camera already focuses correctly, and the bridge did not change how the HAL handles third-party clients. The third-party camera fix is made in the vendor HAL instead, see `device/xiaomi/songyuan/extract-files.py`.
