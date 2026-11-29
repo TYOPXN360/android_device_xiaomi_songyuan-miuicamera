@@ -28,11 +28,11 @@ blob_fixups: blob_fixups_user_type = {
         .add_needed('libgui_shim_miuicamera.so'),
     'system/lib64/libmicampostproc_client.so': blob_fixup()
         .remove_needed('libhidltransport.so'),
-    # patches-client-name/ fills only the Xiaomi app identity on session requests.
-    # The historical patches-myron-reference/ directory targets an older APK
-    # mapping and is kept for reference; it is intentionally not applied.
-    'product/priv-app/MiuiCamera/MiuiCamera.apk': blob_fixup()
-        .apktool_patch('patches-client-name'),
+    # MiuiCamera.apk is used unmodified. The earlier client-name bridge was
+    # removed: it only rewrote Xiaomi Camera's own session parameters, which
+    # already works, and did not change how the HAL treats third-party clients.
+    # The real third-party fix lives in device/xiaomi/songyuan/extract-files.py
+    # (libmicamera_adapter.so reconfiguration status).
 }  # fmt: skip
 
 module = ExtractUtilsModule(
